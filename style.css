@@ -1,4 +1,4 @@
-/* Reset some defaults */
+/* ===== Reset & Base ===== */
 * {
   margin: 0;
   padding: 0;
@@ -7,56 +7,69 @@
 }
 
 body {
-  background-color: #000000; /* dark background */
+  background-color: #121212; /* dark background */
   color: #e0e0e0; /* light text */
   line-height: 1.6;
 }
 
-/* 
-
-/* Fade-in effect */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-header, section, footer {
-  animation: fadeIn 1s ease forwards;/* Header Layout */
+/* ===== Header Layout ===== */
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 2rem 5%;
+  padding: 2rem 8%;
   background-color: #1e1e1e;
   border-bottom: 2px solid #333;
-  flex-wrap: wrap; /* makes it mobile friendly */
+  flex-wrap: wrap; /* stacking on mobile */
+  gap: 2rem;
 }
 
 .header-text {
   flex: 1;
-}
-
-.header-photo {
-  flex-shrink: 0;
+  min-width: 250px;
 }
 
 header h1 {
   font-size: 3rem;
   color: #ffffff;
   line-height: 1.2;
+  margin-bottom: 0.5rem;
 }
 
 .first-name {
   color: #00bcd4; /* cyan */
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .last-name {
   color: #ff9800; /* orange */
-  font-weight: bold;
+  font-weight: 700;
 }
 
-/* Profile Picture */
+header p {
+  font-size: 1.2rem;
+  color: #bbbbbb;
+  margin-bottom: 1rem;
+}
+
+/* ===== Navigation ===== */
+nav a {
+  color: #00bcd4;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #ff9800;
+}
+
+/* ===== Photo Section ===== */
+.header-photo {
+  flex-shrink: 0;
+}
+
 .profile-pic {
   width: 180px;
   height: 180px;
@@ -67,22 +80,15 @@ header h1 {
 }
 
 .profile-pic:hover {
-  transform: scale(1.1);
+  transform: scale(1.08);
   box-shadow: 0 0 25px rgba(0, 188, 212, 0.8);
 }
-  opacity: 0;
-}
 
-header { animation-delay: 0.2s; }
-#about { animation-delay: 0.4s; }
-#projects { animation-delay: 0.6s; }
-#contact { animation-delay: 0.8s; }
-footer { animation-delay: 1s; }
-
-
-/* Sections */
+/* ===== Sections ===== */
 section {
-  padding: 3rem 1.5rem;
+  padding: 3rem 5%;
+  animation: fadeIn 1s ease forwards;
+  opacity: 0;
 }
 
 #about {
@@ -90,11 +96,11 @@ section {
 }
 
 #projects {
-  background-color: #16213e; /* slightly different blue */
+  background-color: #16213e; /* dark blue */
 }
 
 #contact {
-  background-color: #0f3460; /* dark bluish */
+  background-color: #0f3460; /* bluish */
 }
 
 section h2 {
@@ -108,7 +114,7 @@ section p, section li {
   margin-bottom: 0.8rem;
 }
 
-/* Project list */
+/* ===== Project List ===== */
 #projects ul {
   list-style: none;
 }
@@ -126,7 +132,7 @@ section p, section li {
   background-color: #292929;
 }
 
-/* Contact links */
+/* ===== Contact Links ===== */
 #contact a {
   color: #00ffcc; /* aqua links */
   text-decoration: none;
@@ -136,7 +142,7 @@ section p, section li {
   color: #ff4081; /* pink hover */
 }
 
-/* Footer */
+/* ===== Footer ===== */
 footer {
   text-align: center;
   padding: 1rem;
@@ -144,4 +150,44 @@ footer {
   border-top: 2px solid #333;
   font-size: 0.9rem;
   color: #aaaaaa;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+header, section, footer {
+  animation: fadeIn 1s ease forwards;
+  opacity: 0;
+}
+
+header { animation-delay: 0.2s; }
+#about { animation-delay: 0.4s; }
+#projects { animation-delay: 0.6s; }
+#contact { animation-delay: 0.8s; }
+footer { animation-delay: 1s; }
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav {
+    margin-top: 1rem;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 0.5rem 10px;
+  }
+
+  .profile-pic {
+    width: 150px;
+    height: 150px;
+    margin-top: 1rem;
+  }
 }
